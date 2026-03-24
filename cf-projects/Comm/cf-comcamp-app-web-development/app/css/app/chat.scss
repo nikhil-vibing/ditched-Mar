@@ -1,0 +1,83 @@
+@use "../util/fn" as *;
+
+.chatitem {
+
+  &__avatar {
+    height: rem(48);
+    width: rem(48);
+  }
+
+  &__name {
+    font-size: rem(14);
+    font-weight: 500;
+  }
+
+  &__date {
+    margin-left: rem(6);
+    font-size: rem(10);
+    font-weight: 300;
+    display: inline-block;
+    opacity: 50%;
+  }
+
+  &__bubble {
+    line-height: 1rem;
+    font-size: rem(13.5px);
+    background-color: oklch(0.9 0.0073 var(--hue));
+    color: oklch(0.3 0.01 var(--hue));
+    border-radius: 0 rem(10px) rem(10px);
+    padding: rem(7px) rem(11px);
+    white-space: pre-wrap;
+    margin: 0 0;
+
+    &[data-is-first=true] {
+      margin-top: rem(6);
+    }
+
+    &[data-is-me=true] {
+      background-color: oklch(0.6 0.1869 var(--hue) / 40%);
+    }
+
+  }
+}
+
+.dark {
+  .chatitem {
+
+    &__bubble {
+      background-color: oklch(0.2702 0.0073 var(--hue));
+      color: oklch(0.91 0.01 var(--hue));
+
+      &[data-is-me=true] {
+        background-color: oklch(0.6252 0.1869 var(--hue) / 40%);
+      }
+    }
+  }
+}
+
+
+
+
+/**
+ * Chat Reply
+ */
+
+.chatreply {
+  font-size: rem(12);
+  margin-left: rem(63);
+
+  &__sub {
+    opacity: 50%;
+  }
+
+  &__name {
+    display: inline-block;
+    font-weight: 500;
+    margin: 0 rem(2) 0 rem(4);
+  }
+
+  &__msg {
+    opacity: 50%;
+  }
+
+}

@@ -1,0 +1,110 @@
+name: Development Square Brothers
+
+on:
+      push:
+            branches: [main]
+      workflow_dispatch: # allows manual preview/run from Actions UI
+
+# Visible variables (not secrets) — edit these if your build path differs
+env:
+      BUILD_DIR: build # change to build/client if needed
+      ZIP_NAME: build.zip
+      REMOTE_TMP_DIR: /tmp
+      SSH_PORT: 2244 # your server SSH port (you said 2022)
+jobs:
+      build-and-deploy:
+            runs-on: ubuntu-latest
+
+            environment: development
+
+            env:
+                  SERVER_HOST: ${{ secrets.SERVER_HOST }}
+                  SERVER_USER: ${{ secrets.SERVER_USER }}
+                  DEPLOY_PATH: /var/www/cf-comcamp-app
+                  SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+                  APP_ENV_VARS: ${{ vars.ENV }}
+
+            steps:
+                  - name: Checkout
+                    uses: actions/checkout@v4
+
+                  - name: Setup Bun
+                    uses: oven-sh/setup-bun@v2
+
+                  - name: Install & Build
+                    run: |
+                          echo "$APP_ENV_VARS" > .env
+                          bun install --frozen-lockfile
+                          bun run build
+
+                  - name: Compy pm2 config and Zip build
+                    run: |
+                          if [ ! -d "${{ env.BUILD_DIR }}" ]; then
+                            echo "Build folder '${{ env.BUILD_DIR }}' not found"
+                            ls -la
+                            exit 1
+                          fi
+                          rm -f "${{ env.ZIP_NAME }}"
+                          cd "${{ env.BUILD_DIR }}"
+                          zip -r "../${{ env.ZIP_NAME }}" ./*
+                          cd -
+                          ls -lh "${{ env.ZIP_NAME }}"
+
+                  - name: Start ssh-agent (load private key)
+                    uses: webfactory/ssh-agent@v0.9.0
+                    with:
+                          ssh-private-key: ${{ env.SSH_PRIVATE_KEY }}
+
+                  - name: Add server to known_hosts (uses SSH_PORT 2022)
+                    run: |
+                          mkdir -p ~/.ssh
+                          chmod 700 ~/.ssh
+                          # Use ssh-keyscan then dedupe so we don't append duplicates
+                          ssh-keyscan -p $SSH_PORT -H "$SERVER_HOST" > /tmp/scan_host || true
+                          cat /tmp/scan_host ~/.ssh/known_hosts 2>/dev/null | sort -u > /tmp/known_hosts_new || true
+                          mv /tmp/known_hosts_new ~/.ssh/known_hosts
+                          rm -f /tmp/scan_host
+                          chmod 644 ~/.ssh/known_hosts
+
+                  - name: Copy zip to server (scp on custom port)
+                    run: |
+                          scp -P $SSH_PORT "${{ env.ZIP_NAME }}" "$SERVER_USER@$SERVER_HOST:${{ env.REMOTE_TMP_DIR }}/"
+
+                  - name: Deploy on server (unzip + sync )
+                    run: |
+                          SSH_CMD="ssh -p $SSH_PORT $SERVER_USER@$SERVER_HOST"
+                          $SSH_CMD bash -s <<'REMOTE'
+                            set -euo pipefail
+                            DEPLOY_PATH="${{ env.DEPLOY_PATH }}"
+                            ZIP_PATH="${{ env.REMOTE_TMP_DIR }}/${{ env.ZIP_NAME }}"
+
+                            echo "Setting up nvm"
+                            NVM_DIR="$HOME/.nvm"
+                            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+
+                            echo "Preparing deploy dir: $DEPLOY_PATH"
+                            sudo mkdir -p "$DEPLOY_PATH"
+
+                            TMPDIR="$(mktemp -d)"
+                            echo "Unzipping $ZIP_PATH -> $TMPDIR"
+                            unzip -o "$ZIP_PATH" -d "$TMPDIR"
+
+                            echo "Syncing to $DEPLOY_PATH"
+                            if command -v rsync >/dev/null 2>&1; then
+                              sudo rsync -a --delete "$TMPDIR"/ "$DEPLOY_PATH"/
+                            else
+                              echo "rsync not found on remote"
+                            fi
+                            
+                            sudo chown -R caddy:caddy "$DEPLOY_PATH"
+
+                            rm -f "$ZIP_PATH"
+                            rm -rf "$TMPDIR"
+
+                            echo "Deploy finished."
+                          REMOTE
+
+                  - name: Cleanup local artifact
+                    if: always()
+                    run: rm -f "${{ env.ZIP_NAME }}"

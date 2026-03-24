@@ -1,0 +1,351 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+.unselectable {
+      -webkit-touch-callout: none; /* iOS Safari */
+      -webkit-user-select: none; /* Safari */
+      -khtml-user-select: none; /* Konqueror HTML */
+      -moz-user-select: none; /* Firefox */
+      -ms-user-select: none; /* Internet Explorer/Edge */
+      user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+}
+
+.selectable-text {
+      -webkit-user-select: text;
+      user-select: text;
+}
+
+.select-all-on-click {
+      -webkit-user-select: all;
+      user-select: all;
+}
+
+html,
+body {
+      -webkit-touch-callout: none; /* iOS Safari */
+      -webkit-user-select: none; /* Safari */
+      -khtml-user-select: none; /* Konqueror HTML */
+      -moz-user-select: none; /* Firefox */
+      -ms-user-select: none; /* Internet Explorer/Edge */
+      user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+      @apply bg-white dark:bg-gray-950;
+
+      @media (prefers-color-scheme: dark) {
+            color-scheme: dark;
+      }
+}
+
+@theme inline {
+      --radius-sm: calc(var(--radius) - 4px);
+      --radius-md: calc(var(--radius) - 2px);
+      --radius-lg: var(--radius);
+      --radius-xl: calc(var(--radius) + 4px);
+      --color-background: var(--background);
+      --color-foreground: var(--foreground);
+      --color-card: var(--card);
+      --color-card-foreground: var(--card-foreground);
+      --color-popover: var(--popover);
+      --color-popover-foreground: var(--popover-foreground);
+      --color-primary: var(--primary);
+      --color-primary-foreground: var(--primary-foreground);
+      --color-secondary: var(--secondary);
+      --color-secondary-foreground: var(--secondary-foreground);
+      --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground);
+      --color-accent: var(--accent);
+      --color-accent-foreground: var(--accent-foreground);
+      --color-destructive: var(--destructive);
+      --color-border: var(--border);
+      --color-input: var(--input);
+      --color-ring: var(--ring);
+      --color-chart-1: var(--chart-1);
+      --color-chart-2: var(--chart-2);
+      --color-chart-3: var(--chart-3);
+      --color-chart-4: var(--chart-4);
+      --color-chart-5: var(--chart-5);
+      --color-sidebar: var(--sidebar);
+      --color-sidebar-foreground: var(--sidebar-foreground);
+      --color-sidebar-primary: var(--sidebar-primary);
+      --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+      --color-sidebar-accent: var(--sidebar-accent);
+      --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+      --color-sidebar-border: var(--sidebar-border);
+      --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+      --hue: 217;
+      --radius: 0.65rem;
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.141 0.005 var(--hue));
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.141 0.005 285.823);
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.141 0.005 285.823);
+      --primary: oklch(0.541 0.281 293.009);
+      --primary-foreground: oklch(0.969 0.016 293.756);
+      --secondary: oklch(0.967 0.001 286.375);
+      --secondary-foreground: oklch(0.21 0.006 285.885);
+      --muted: oklch(0.967 0.001 286.375);
+      --muted-foreground: oklch(0.552 0.016 285.938);
+      --accent: oklch(0.967 0.001 286.375);
+      --accent-foreground: oklch(0.21 0.006 285.885);
+      --destructive: oklch(0.577 0.245 27.325);
+      --border: oklch(0.92 0.004 286.32);
+      --input: oklch(0.92 0.004 286.32);
+      --ring: oklch(0.702 0.183 293.541);
+      --chart-1: oklch(0.811 0.111 293.571);
+      --chart-2: oklch(0.606 0.25 292.717);
+      --chart-3: oklch(0.541 0.281 293.009);
+      --chart-4: oklch(0.491 0.27 292.581);
+      --chart-5: oklch(0.432 0.232 292.759);
+      --sidebar: oklch(0.985 0 0);
+      --sidebar-foreground: oklch(0.141 0.005 285.823);
+      --sidebar-primary: oklch(0.541 0.281 293.009);
+      --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
+      --sidebar-accent: oklch(0.967 0.001 286.375);
+      --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+      --sidebar-border: oklch(0.92 0.004 286.32);
+      --sidebar-ring: oklch(0.702 0.183 293.541);
+}
+
+.dark {
+      --background: oklch(0.141 0.005 285.823);
+      --foreground: oklch(0.985 0 var(--hue));
+      --card: oklch(0.21 0.006 285.885);
+      --card-foreground: oklch(0.985 0 0);
+      --popover: oklch(0.21 0.006 285.885);
+      --popover-foreground: oklch(0.985 0 0);
+      --primary: oklch(0.606 0.25 292.717);
+      --primary-foreground: oklch(0.969 0.016 293.756);
+      --secondary: oklch(0.274 0.006 286.033);
+      --secondary-foreground: oklch(0.985 0 0);
+      --muted: oklch(0.274 0.006 286.033);
+      --muted-foreground: oklch(0.705 0.015 286.067);
+      --accent: oklch(0.274 0.006 286.033);
+      --accent-foreground: oklch(0.985 0 0);
+      --destructive: oklch(0.704 0.191 22.216);
+      --border: oklch(1 0 0 / 10%);
+      --input: oklch(1 0 0 / 15%);
+      --ring: oklch(0.38 0.189 293.745);
+      --chart-1: oklch(0.811 0.111 293.571);
+      --chart-2: oklch(0.606 0.25 292.717);
+      --chart-3: oklch(0.541 0.281 293.009);
+      --chart-4: oklch(0.491 0.27 292.581);
+      --chart-5: oklch(0.432 0.232 292.759);
+      --sidebar: oklch(0.21 0.006 285.885);
+      --sidebar-foreground: oklch(0.985 0 0);
+      --sidebar-primary: oklch(0.606 0.25 292.717);
+      --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
+      --sidebar-accent: oklch(0.274 0.006 286.033);
+      --sidebar-accent-foreground: oklch(0.985 0 0);
+      --sidebar-border: oklch(1 0 0 / 10%);
+      --sidebar-ring: oklch(0.38 0.189 293.745);
+}
+
+@layer base {
+      * {
+            @apply border-border outline-ring/50;
+      }
+      body {
+            @apply bg-background text-foreground;
+      }
+}
+
+@layer utilities {
+      /* make sure transforms apply correctly to icons/SVGs */
+      .icon-transform-ready,
+      .icon-transform-ready > svg,
+      .icon-transform-ready svg {
+            display: inline-block !important;
+            transform-box: fill-box; /* important for SVGs */
+            transform-origin: center; /* center for rotation/scale */
+            will-change: transform;
+      }
+
+      /* -------------------------
+     Energetic "viggle" (playful)
+     ------------------------- */
+      @keyframes wiggle-viggle {
+            0% {
+                  transform: rotate(0deg);
+            }
+            18% {
+                  transform: rotate(-12deg);
+            }
+            36% {
+                  transform: rotate(10deg);
+            }
+            54% {
+                  transform: rotate(-8deg);
+            }
+            72% {
+                  transform: rotate(6deg);
+            }
+            90% {
+                  transform: rotate(-3deg);
+            }
+            100% {
+                  transform: rotate(0deg);
+            }
+      }
+
+      .viggle {
+            /* ensure the element can be transformed */
+            display: inline-block;
+            transform-origin: center;
+      }
+
+      .viggle:hover,
+      .viggle:focus {
+            animation: wiggle-viggle 0.52s cubic-bezier(0.25, 1.5, 0.5, 1) both;
+      }
+
+      /* group version: animate child when parent hovered */
+      .group-viggle:hover .viggle,
+      .group:hover .viggle {
+            animation: wiggle-viggle 0.52s cubic-bezier(0.25, 1.5, 0.5, 1) both;
+      }
+
+      /* -------------------------
+     Soft wiggle
+     ------------------------- */
+      @keyframes wiggle-soft {
+            0%,
+            100% {
+                  transform: rotate(0deg);
+            }
+            30% {
+                  transform: rotate(-6deg);
+            }
+            60% {
+                  transform: rotate(6deg);
+            }
+      }
+
+      .wiggle-soft {
+            display: inline-block;
+            transform-origin: center;
+      }
+      .wiggle-soft:hover,
+      .wiggle-soft:focus {
+            animation: wiggle-soft 0.34s cubic-bezier(0.22, 1.44, 0.62, 1) both;
+      }
+      .group-wiggle:hover .wiggle-soft {
+            animation: wiggle-soft 0.34s cubic-bezier(0.22, 1.44, 0.62, 1) both;
+      }
+
+      .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+      }
+      .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+      }
+}
+
+.meet-grid {
+      --rows: 5;
+      --cols: 3;
+
+      display: grid;
+      /* width: 100%; */
+      /* height: 100%; */
+
+      grid-template-columns: repeat(var(--cols), 1fr);
+      grid-template-rows: repeat(var(--rows), 1fr);
+
+      gap: var(--gap, 8px);
+
+      /* ensures boxes shrink properly inside grid cells */
+      min-width: 0;
+      min-height: 0;
+}
+
+.maximized {
+      grid-column: 1 / -1;
+      grid-row: 1 / -1;
+      z-index: 10;
+}
+
+.vc-tile {
+      cursor: pointer;
+      min-width: 200px;
+      @apply relative flex flex-col items-center justify-center rounded-2xl bg-background/80 border select-none aspect-video;
+}
+
+/* .vc-tile[data-variant="default"] { */
+/*       @apply h-screen; */
+/* } */
+
+.vc-tile[data-variant="small"] {
+      min-width: 170px;
+      width: 270px;
+}
+
+.vc-tile[data-speaking="true"] {
+      min-width: 200px;
+      @apply border-green-600;
+}
+
+@keyframes highlight {
+      0% {
+            background-color: rgba(255, 255, 0, 0.3);
+      }
+      100% {
+            background-color: transparent;
+      }
+}
+
+.highlight {
+      animation: highlight 2s ease-out;
+}
+
+/* murri */
+/* Ensure the container is relative so absolute children stay inside */
+.grid-m {
+      position: relative;
+      min-height: 80vh; /* Force it to fill the screen */
+}
+.item {
+      display: block;
+      position: absolute;
+      /* 1. Define the width (e.g., 25% for 4 columns, minus margins) */
+      width: 400px;
+
+      /* 2. The magic for 16/9 ratio */
+      aspect-ratio: 16 / 9;
+
+      /* 3. Remove the fixed height: 100px */
+      margin: 5px;
+      z-index: 1;
+      background: #000;
+      color: #fff;
+}
+
+/* Ensure the content inside doesn't break the ratio */
+.item-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+}
+.item.muuri-item-dragging {
+      z-index: 3;
+}
+.item.muuri-item-releasing {
+      z-index: 2;
+}
+.item.muuri-item-hidden {
+      z-index: 0;
+}
+.item-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+}

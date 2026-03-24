@@ -1,0 +1,21 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_607_841)">
+<path d="M540 265.003C540 265.003 290 246.995 290 446.998C290 647.001 539.784 634.504 539.784 634.504C539.784 634.504 790.056 645.796 790.056 451.345C790.056 256.894 540 265.003 540 265.003ZM539.784 539.744H539.614C529.133 540.083 366.832 543.64 366.832 451.383C366.832 358.298 531.748 362.702 539.633 362.928C551.375 362.57 713.338 359.427 713.338 451.383C713.281 542.511 553.972 540.214 539.69 539.744H539.784Z" fill="url(#paint0_linear_607_841)"/>
+<path d="M319.156 815H765.393L790.003 729.917H294.562L319.156 815Z" fill="url(#paint1_linear_607_841)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_607_841" x1="540.028" y1="264.584" x2="549" y2="750" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CEE0E0"/>
+<stop offset="0.5" stop-color="#48A6A7"/>
+<stop offset="1" stop-color="#006A71"/>
+</linearGradient>
+<linearGradient id="paint1_linear_607_841" x1="542" y1="589" x2="542.283" y2="815" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CEE0E0"/>
+<stop offset="0.5" stop-color="#48A6A7"/>
+<stop offset="1" stop-color="#006A71"/>
+</linearGradient>
+<clipPath id="clip0_607_841">
+<rect width="500" height="550" fill="white" transform="translate(290 265)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,81 @@
+@use "../util/fn.scss" as *;
+
+.chatbox {
+
+  &__reply_to {
+    background-color: oklch(0.6 0.09 var(--hue) / 25.1%);
+    display: flex;
+    flex-direction: row;
+    gap: rem(2);
+    padding: rem(2) rem(6) rem(2) rem(28);
+    font-size: rem(14);
+  }
+
+  &__reply_to_hilight {
+    color: oklch(0.6 0.2 var(--hue));
+    padding: 0 rem(5);
+  }
+
+  @at-root .dark &__reply_to_hilight {
+    color: oklch(0.8 0.1 var(--hue));
+  }
+
+  @at-root .dark &__reply_to {
+    background-color: oklch(0.361 0.09 var(--hue) / 25.1%);
+  }
+
+  &__file_input {
+    height: fit-content;
+    padding: rem(6);
+    border-radius: rem(10);
+    align-self: end;
+    margin-right: rem(4);
+    margin-bottom: rem(6);
+    cursor: pointer;
+
+    &:hover {
+      background-color: oklch(0.9 0.0331 var(--hue));
+    }
+
+    &__icon {
+      color: oklch(0.7 0.0031 var(--hue));
+      height: rem(25);
+      width: rem(25);
+    }
+
+  }
+
+
+  @at-root .dark &__file_input {
+    &:hover {
+      background-color: oklch(0.3351 0.0331 var(--hue));
+    }
+  }
+
+
+
+  &__input_wrapper {
+    color: oklch(0.4 0.01 var(--hue));
+    background-color: oklch(0.9 0.0331 var(--hue) / 50%);
+    width: 100%;
+    border-radius: rem(16);
+    padding: rem(7) rem(6);
+    box-shadow: rgba(0, 0, 0, 0.06) 0px 2px 4px 0px inset;
+  }
+
+  @at-root .dark &__input_wrapper {
+    color: white;
+    box-shadow: oklch(0.2 0.02 var(--hue) / 50%) 0px 2px 4px 0px inset;
+    background-color: oklch(0.3351 0.0331 var(--hue) / 50%);
+  }
+
+  &__text_input {
+    width: 100%;
+    margin-top: rem(6);
+    outline: transparent;
+    padding-left: rem(12);
+    resize: none;
+    font-size: rem(14);
+  }
+
+}
